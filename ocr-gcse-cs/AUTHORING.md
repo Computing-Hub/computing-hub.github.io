@@ -67,3 +67,9 @@ Use the full URL. Pick the ones that fit; 1–2 embeds per lesson.
 - Exam commentary must be specific: which word earns the mark, which common slip loses it.
 - No emoji. No references to "this website". Don't mention Claude or AI.
 - Valid JSON (double quotes, no trailing commas, escape backslashes and quotes inside strings).
+
+## The `da` unit (Data analysis, beyond J277)
+- Lessons `da-01` to `da-04` are NOT J277 content. `spec` is "Beyond J277" and `specPoints` says which J277 sections the lesson builds on.
+- They map to the data analysis content proposed for GCSE computing from 2029 (draft, subject to consultation). Recheck them when the final subject content is published.
+- In `exam`, questions that J277 could examine say so in `commentary`; the others start with "Practice question, not in J277."
+- The unit entry in `course.json` uses `"label": "Beyond J277"`, which replaces the Paper badge on the course map.

@@ -1,0 +1,287 @@
+{
+  "id": "da-01",
+  "title": "Good data, bad data: checking and cleaning a dataset",
+  "spec": "Beyond J277",
+  "duration": 60,
+  "specPoints": [
+    "**Not examined in J277.** Builds on 2.2.3 file handling and 2.3.1 input validation.",
+    "Prepares for the **data analysis** content proposed for GCSE computing from 2029. That content is a draft and may change."
+  ],
+  "learn": [
+    "Explain what a **dataset** is, using the words record and field",
+    "Read a CSV file in Python and split each line into fields",
+    "Find three kinds of bad data: **missing**, **out of range** and **duplicate**",
+    "Write code that copies only the valid records to a new file",
+    "Justify a cleaning rule, and say what is lost by applying it"
+  ],
+  "hook": "A school weather station logged the temperature every day for two weeks in March. The computer worked out the average: 81 degrees. Nobody had fainted. So what went wrong? One reading was 999, because the sensor lost its connection. One wrong number was enough to spoil the answer.",
+  "video": {
+    "title": "Why one bad number ruins an average",
+    "brief": "4 minutes. Show a table of 15 daily readings. Work out the mean temperature and get 81. Highlight the row with 999 and explain that many sensors send a number like this when they fail. Then highlight a blank cell and a row that appears twice. Remove the three bad rows one at a time and watch the mean settle at 10.75. End with the rule: check first, calculate second."
+  },
+  "explain": [
+    {
+      "h": "What a dataset is",
+      "p": [
+        "A **dataset** is a collection of **records** about the same kind of thing. Each record has the same **fields**. You met records and fields in the SQL lesson. Here each record is one day, and the fields are the date, the temperature, the humidity and the rainfall.",
+        "Datasets are often stored as **CSV** files. CSV means comma-separated values. Each line is one record. Commas separate the fields. The first line usually holds the field names and is called the **header**."
+      ],
+      "code": "date,temp_c,humidity,rain_mm        <- header\n2026-03-01,9.5,82,4.2               <- one record\n2026-03-02,10.1,78,0.0"
+    },
+    {
+      "h": "Reading a CSV file in Python",
+      "p": [
+        "This is the file handling you already know, with one new step. `split(\",\")` cuts a line into a list of fields."
+      ],
+      "code": "with open(\"weather.csv\") as f:\n    header = f.readline()            # read and skip the header\n    for line in f:\n        fields = line.strip().split(\",\")\n        date = fields[0]\n        temp = fields[1]             # still a string\n        print(date, temp)",
+      "after": [
+        "Every field arrives as a **string**. Cast it with `float()` or `int()` before you do any maths. Casting an empty string causes an error, so check first."
+      ]
+    },
+    {
+      "h": "Three kinds of bad data",
+      "list": [
+        "**Missing**: the field is empty. The sensor did not send a reading.",
+        "**Out of range**: the value is impossible, such as 999 degrees. Many sensors send a number like this when they fail.",
+        "**Duplicate**: the same record appears twice, so it is counted twice."
+      ],
+      "after": [
+        "A range check here is the same idea as **input validation** in Unit 2.3. There you checked what a user typed. Here you check what a file contains."
+      ]
+    },
+    {
+      "h": "Cleaning: keep, remove or flag",
+      "p": [
+        "**Data cleaning** means dealing with bad data before you use it. The simplest rule is to remove the bad record. That is safe, but you lose the good fields in that record too.",
+        "Never change the original file. Read it, and write the good records to a **new** file. Then anyone can check what you removed and why."
+      ],
+      "code": "valid = temp != \"\" and -20 <= float(temp) <= 45\nif valid:\n    out.write(line)"
+    },
+    {
+      "h": "Why the order matters",
+      "p": [
+        "Python checks the left side of `and` first. If `temp` is empty, it stops there and never tries `float(\"\")`. Put the checks the other way round and the program crashes on the first missing value."
+      ]
+    }
+  ],
+  "simple": [
+    {
+      "h": "A dataset is a table of records",
+      "p": [
+        "A dataset is a list of records. Each record has the same fields. In this lesson each record is one day of weather.",
+        "A CSV file stores a dataset as text. Each line is one record. Commas go between the fields. The first line gives the field names."
+      ]
+    },
+    {
+      "h": "Reading the file",
+      "p": [
+        "Open the file. Read one line at a time. Use `split(\",\")` to cut the line into fields.",
+        "Each field is a string. Turn it into a number with `float()` before you do maths."
+      ]
+    },
+    {
+      "h": "Bad data",
+      "list": [
+        "Missing: the field is empty.",
+        "Out of range: the number is impossible, like 999 degrees.",
+        "Duplicate: the same record is there twice."
+      ]
+    },
+    {
+      "h": "Cleaning",
+      "p": [
+        "Check the data before you use it. Copy the good records to a new file. Leave the old file alone.",
+        "Check for an empty field first. Then check the range."
+      ]
+    }
+  ],
+  "keyterms": [
+    {
+      "term": "Dataset",
+      "def": "A collection of records that all have the same fields."
+    },
+    {
+      "term": "CSV",
+      "def": "A text file where each line is a record and commas separate the fields."
+    },
+    {
+      "term": "Header",
+      "def": "The first line of a CSV file, which holds the field names."
+    },
+    {
+      "term": "Missing value",
+      "def": "A field with no data in it."
+    },
+    {
+      "term": "Out of range",
+      "def": "A value outside the sensible limits for that field."
+    },
+    {
+      "term": "Duplicate",
+      "def": "A record that appears more than once."
+    },
+    {
+      "term": "Data cleaning",
+      "def": "Finding and dealing with bad data before the data is used."
+    }
+  ],
+  "try": [
+    {
+      "type": "python",
+      "title": "1. Read the dataset",
+      "p": [
+        "The file `weather.csv` is in this runner's folder. Run the code. Then change it to print only the date and the rainfall, and to print how many records there are at the end."
+      ],
+      "files": {
+        "weather.csv": "date,temp_c,humidity,rain_mm\n2026-03-01,9.5,82,4.2\n2026-03-02,10.1,78,0.0\n2026-03-03,8.7,85,6.5\n2026-03-04,,80,1.1\n2026-03-05,11.3,71,0.0\n2026-03-06,12.0,69,0.0\n2026-03-07,999,70,0.0\n2026-03-08,10.8,76,2.3\n2026-03-08,10.8,76,2.3\n2026-03-09,9.9,84,7.8\n2026-03-10,9.2,88,9.4\n2026-03-11,11.6,73,0.0\n2026-03-12,12.4,68,0.0\n2026-03-13,13.1,66,0.0\n2026-03-14,10.4,79,3.0\n"
+      },
+      "code": "with open(\"weather.csv\") as f:\n    header = f.readline()\n    for line in f:\n        fields = line.strip().split(\",\")\n        print(fields)"
+    },
+    {
+      "type": "python",
+      "title": "2. Find the bad data",
+      "p": [
+        "This code reports missing temperatures. Add a second check that reports any temperature below -20 or above 45. Which dates have a problem?"
+      ],
+      "files": {
+        "weather.csv": "date,temp_c,humidity,rain_mm\n2026-03-01,9.5,82,4.2\n2026-03-02,10.1,78,0.0\n2026-03-03,8.7,85,6.5\n2026-03-04,,80,1.1\n2026-03-05,11.3,71,0.0\n2026-03-06,12.0,69,0.0\n2026-03-07,999,70,0.0\n2026-03-08,10.8,76,2.3\n2026-03-08,10.8,76,2.3\n2026-03-09,9.9,84,7.8\n2026-03-10,9.2,88,9.4\n2026-03-11,11.6,73,0.0\n2026-03-12,12.4,68,0.0\n2026-03-13,13.1,66,0.0\n2026-03-14,10.4,79,3.0\n"
+      },
+      "code": "with open(\"weather.csv\") as f:\n    header = f.readline()\n    for line in f:\n        fields = line.strip().split(\",\")\n        date = fields[0]\n        temp = fields[1]\n        if temp == \"\":\n            print(date, \"missing temperature\")\n        # add your range check here"
+    },
+    {
+      "type": "python",
+      "title": "3. Write a clean file",
+      "p": [
+        "This code copies valid records to `clean.csv`. It still lets the duplicate through. The list `seen` is ready for you: only write a line if it is not already in `seen`, then add it. You should finish with 12 records."
+      ],
+      "files": {
+        "weather.csv": "date,temp_c,humidity,rain_mm\n2026-03-01,9.5,82,4.2\n2026-03-02,10.1,78,0.0\n2026-03-03,8.7,85,6.5\n2026-03-04,,80,1.1\n2026-03-05,11.3,71,0.0\n2026-03-06,12.0,69,0.0\n2026-03-07,999,70,0.0\n2026-03-08,10.8,76,2.3\n2026-03-08,10.8,76,2.3\n2026-03-09,9.9,84,7.8\n2026-03-10,9.2,88,9.4\n2026-03-11,11.6,73,0.0\n2026-03-12,12.4,68,0.0\n2026-03-13,13.1,66,0.0\n2026-03-14,10.4,79,3.0\n"
+      },
+      "code": "seen = []\nkept = 0\nwith open(\"weather.csv\") as f, open(\"clean.csv\", \"w\") as out:\n    out.write(f.readline())          # copy the header\n    for line in f:\n        fields = line.strip().split(\",\")\n        temp = fields[1]\n        valid = temp != \"\" and -20 <= float(temp) <= 45\n        if valid:\n            out.write(line)\n            kept = kept + 1\nprint(\"Records kept:\", kept)\nprint(open(\"clean.csv\").read())"
+    },
+    {
+      "type": "task",
+      "title": "4. Write the rules",
+      "p": [
+        "For each field, write its data type, a sensible range for Jersey in March, and what you would do with a value outside the range."
+      ],
+      "code": "Field       Data type   Sensible range   If it fails\ndate\ntemp_c\nhumidity\nrain_mm"
+    },
+    {
+      "type": "task",
+      "title": "5. Remove, repair or flag?",
+      "p": [
+        "The record for 4 March has no temperature, but its humidity and rainfall are fine. In pairs, give one reason to remove the whole record and one reason to keep it. Then decide, and write your rule in one sentence."
+      ]
+    }
+  ],
+  "check": [
+    {
+      "q": "In a CSV file, what separates one field from the next?",
+      "opts": [
+        "A new line",
+        "A comma",
+        "A space",
+        "A full stop"
+      ],
+      "a": 1,
+      "fb": "Commas separate fields. New lines separate records."
+    },
+    {
+      "q": "`\"9.5,82,4.2\".split(\",\")` returns:",
+      "opts": [
+        "`[9.5, 82, 4.2]`",
+        "`\"9.5 82 4.2\"`",
+        "`[\"9.5\", \"82\", \"4.2\"]`",
+        "An error"
+      ],
+      "a": 2,
+      "fb": "split returns a list of strings. Cast them before doing maths."
+    },
+    {
+      "q": "A temperature of 999 in a weather dataset is best described as:",
+      "opts": [
+        "Missing",
+        "A duplicate",
+        "Out of range",
+        "A header"
+      ],
+      "a": 2,
+      "fb": "It is present, but it is impossible."
+    },
+    {
+      "q": "Why write clean data to a new file?",
+      "opts": [
+        "It runs faster",
+        "The original stays available to check",
+        "CSV files cannot be changed",
+        "Python cannot edit files"
+      ],
+      "a": 1,
+      "fb": "Keeping the original means the cleaning can be checked or redone."
+    },
+    {
+      "q": "Why does `temp != \"\" and float(temp) <= 45` check for empty first?",
+      "opts": [
+        "It looks tidier",
+        "`float(\"\")` would cause an error",
+        "Empty strings are bigger than 45",
+        "It makes no difference"
+      ],
+      "a": 1,
+      "fb": "If the left side of `and` is False, Python does not run the right side."
+    }
+  ],
+  "exam": [
+    {
+      "q": "A text file `readings.txt` stores one temperature on each line. Write an algorithm that reads every line of the file and outputs how many readings are above 30.",
+      "marks": 5,
+      "model": [
+        "Opens the file (1).",
+        "Loops until the end of the file / for each line (1).",
+        "Reads a line and casts it to a number (1).",
+        "Compares the value with 30 and adds 1 to a counter that starts at 0 (1).",
+        "Outputs the counter after the loop, and closes the file (1)."
+      ],
+      "commentary": "This is J277 file handling from 2.2.3 and can be examined. The mark most often lost is the cast: a line read from a file is a string. Outputting the counter inside the loop also loses the last mark."
+    },
+    {
+      "q": "A program stores the humidity as a percentage. Describe two validation checks that could be used on this value.",
+      "marks": 4,
+      "model": [
+        "Range check (1) so the value must be between 0 and 100 (1).",
+        "Presence check (1) so the value cannot be left empty (1).",
+        "Type check (1) so the value must be a number (1)."
+      ],
+      "commentary": "This is J277 validation from 2.3.1 and can be examined. Each check needs its name and what it does with this data. 'Check it is right' earns nothing."
+    },
+    {
+      "q": "Practice question, not in J277. A dataset of 500 sensor readings contains 20 records where the temperature is missing. Explain one advantage and one disadvantage of removing these records before working out the average temperature.",
+      "marks": 4,
+      "model": [
+        "Advantage: the average is worked out only from real readings (1) so it is not distorted / the program does not crash on empty values (1).",
+        "Disadvantage: the other fields in those records are lost (1) so later results use less data / the days removed may differ from the rest (1)."
+      ],
+      "commentary": "Written in the style of an 'explain' question: a point and its consequence for each side. Students who only say 'it is more accurate' have made one point, not two."
+    }
+  ],
+  "home": "Find a small table of real data, such as a week of weather, bus times or football scores. Type it into a CSV file with a header. Add two deliberate mistakes. Swap with a partner next lesson and find each other's mistakes.",
+  "teacher": {
+    "timing": "60 min: hook 5 · explain 12 · try 28 · check 5 · exam 7 · homework 3",
+    "misconceptions": [
+      "Fields read from a file are numbers. They are strings until cast.",
+      "Cleaning means editing the original file.",
+      "Any unusual value is wrong. A hot day is unusual; 999 is impossible.",
+      "Removing bad records has no cost."
+    ],
+    "say": [
+      "'Check first, calculate second.'",
+      "'Unusual is not the same as impossible.'"
+    ],
+    "skip": "Try 5 can be a two-minute class vote. The data is a small sample written for teaching. If you have readings from your own sensors, paste them into the file box in the same column order and the lesson works unchanged.",
+    "differentiation": [
+      "Support: in Try 2, give the line `elif float(temp) < -20 or float(temp) > 45:` to complete.",
+      "Stretch: add range checks for humidity (0 to 100) and rainfall (0 or more), and print a count of each kind of problem."
+    ]
+  }
+}

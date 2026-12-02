@@ -1,0 +1,261 @@
+{
+  "id": "da-03",
+  "title": "Asking questions of data with SQL: COUNT, AVG and GROUP BY",
+  "spec": "Beyond J277",
+  "duration": 60,
+  "specPoints": [
+    "**Not examined in J277.** Builds on 2.2.3 SQL (`SELECT`, `FROM`, `WHERE`).",
+    "Prepares for the **data analysis** content proposed for GCSE computing from 2029. That content is a draft and may change."
+  ],
+  "learn": [
+    "Recall how `SELECT`, `FROM` and `WHERE` choose fields and records",
+    "Use `COUNT`, `SUM`, `AVG`, `MIN` and `MAX` to summarise a field",
+    "Combine a summary with `WHERE` to answer a question about some of the records",
+    "Use `GROUP BY` to get one summary for each group",
+    "Turn a question in plain English into a query, and check the answer is sensible"
+  ],
+  "hook": "Last lesson you wrote eight lines of Python to find a mean. In SQL it is one line. Databases were built to answer questions about data, so the common questions are built in. Today you ask the questions and let the database do the loop.",
+  "video": {
+    "title": "One line instead of a loop: summaries in SQL",
+    "brief": "4 minutes. Show a `Readings` table with 12 rows from two sites. `SELECT AVG(TempC)` collapses the column into one number. Add `WHERE Site = 'Roof'` and the Field rows fade before the collapse. Then `GROUP BY Site` splits the table into two piles and gives one row per pile. End with the common slip: selecting a field that is neither grouped nor summarised."
+  },
+  "explain": [
+    {
+      "h": "What you already know",
+      "p": [
+        "`SELECT` chooses fields. `FROM` names the table. `WHERE` chooses records. That is all J277 asks for. Everything below goes one step further."
+      ],
+      "code": "SELECT Day, TempC\nFROM Readings\nWHERE Site = 'Roof';"
+    },
+    {
+      "h": "Summary functions",
+      "p": [
+        "A **summary function** takes a whole field and returns one value. They are also called aggregate functions."
+      ],
+      "code": "COUNT(*)      how many records\nSUM(RainMM)   the total\nAVG(TempC)    the mean\nMIN(TempC)    the lowest\nMAX(TempC)    the highest\n\nSELECT AVG(TempC) FROM Readings;",
+      "after": [
+        "These are the same five summaries you coded with loops last lesson."
+      ]
+    },
+    {
+      "h": "Summaries of some records",
+      "p": [
+        "`WHERE` runs first and chooses the records. The summary is then worked out from those records only."
+      ],
+      "code": "SELECT COUNT(*)\nFROM Readings\nWHERE RainMM > 0;"
+    },
+    {
+      "h": "GROUP BY: one answer per group",
+      "p": [
+        "`GROUP BY` sorts the records into groups that share a value, then gives one summary for each group. Here there is one row for each site."
+      ],
+      "code": "SELECT Site, AVG(TempC)\nFROM Readings\nGROUP BY Site;\n\nSite    AVG(TempC)\nField   10.25\nRoof    11.1",
+      "after": [
+        "Rule: every field after `SELECT` must either be in the `GROUP BY` or be inside a summary function."
+      ]
+    },
+    {
+      "h": "Is the answer sensible?",
+      "p": [
+        "A query can run without errors and still answer the wrong question. Estimate first. If the mean temperature comes back as 82, you have probably averaged the humidity."
+      ]
+    }
+  ],
+  "simple": [
+    {
+      "h": "SELECT, FROM, WHERE",
+      "p": [
+        "`SELECT` picks the fields. `FROM` says which table. `WHERE` picks the records."
+      ]
+    },
+    {
+      "h": "Summary functions",
+      "p": [
+        "A summary function turns a whole field into one number.",
+        "`COUNT` counts. `SUM` adds up. `AVG` finds the mean. `MIN` finds the lowest. `MAX` finds the highest."
+      ]
+    },
+    {
+      "h": "GROUP BY",
+      "p": [
+        "`GROUP BY Site` puts the records into one pile for each site. You get one answer for each pile."
+      ]
+    },
+    {
+      "h": "Check the answer",
+      "p": [
+        "Guess the answer first. If the real answer is very different, read your query again."
+      ]
+    }
+  ],
+  "keyterms": [
+    {
+      "term": "Query",
+      "def": "A question put to a database, written in SQL."
+    },
+    {
+      "term": "Summary (aggregate) function",
+      "def": "A function that returns one value worked out from many records."
+    },
+    {
+      "term": "COUNT",
+      "def": "Returns the number of records."
+    },
+    {
+      "term": "AVG",
+      "def": "Returns the mean of a numeric field."
+    },
+    {
+      "term": "GROUP BY",
+      "def": "Puts records into groups and returns one summary row for each group."
+    }
+  ],
+  "try": [
+    {
+      "type": "sql",
+      "title": "1. Warm up with what you know",
+      "p": [
+        "The `Readings` table holds six days of readings from two weather stations, one in the field and one on the roof. Run the query. Then write queries for: all Roof readings; the day and rainfall for days with more than 5 mm of rain; Field readings sorted from warmest to coldest."
+      ],
+      "schema": "CREATE TABLE Readings (Day INTEGER, Site TEXT, TempC REAL, Humidity INTEGER, RainMM REAL);\nINSERT INTO Readings VALUES (1,'Field',9.5,82,4.2),(1,'Roof',10.3,79,4.0),(2,'Field',10.1,78,0.0),(2,'Roof',11.0,75,0.0),(3,'Field',8.7,85,6.5),(3,'Roof',9.4,83,6.1),(4,'Field',11.3,71,0.0),(4,'Roof',12.2,68,0.0),(5,'Field',12.0,69,0.0),(5,'Roof',13.1,66,0.0),(6,'Field',9.9,84,7.8),(6,'Roof',10.6,81,7.5);",
+      "code": "SELECT * FROM Readings;"
+    },
+    {
+      "type": "sql",
+      "title": "2. One-number answers",
+      "p": [
+        "Run the query. Then find: the highest temperature; the total rainfall; the number of records; the lowest humidity."
+      ],
+      "schema": "CREATE TABLE Readings (Day INTEGER, Site TEXT, TempC REAL, Humidity INTEGER, RainMM REAL);\nINSERT INTO Readings VALUES (1,'Field',9.5,82,4.2),(1,'Roof',10.3,79,4.0),(2,'Field',10.1,78,0.0),(2,'Roof',11.0,75,0.0),(3,'Field',8.7,85,6.5),(3,'Roof',9.4,83,6.1),(4,'Field',11.3,71,0.0),(4,'Roof',12.2,68,0.0),(5,'Field',12.0,69,0.0),(5,'Roof',13.1,66,0.0),(6,'Field',9.9,84,7.8),(6,'Roof',10.6,81,7.5);",
+      "code": "SELECT AVG(TempC) FROM Readings;"
+    },
+    {
+      "type": "sql",
+      "title": "3. Summaries with WHERE",
+      "p": [
+        "Answer each question with one query: How many readings had no rain? What was the mean temperature on the roof? What was the highest humidity on days with rain?"
+      ],
+      "schema": "CREATE TABLE Readings (Day INTEGER, Site TEXT, TempC REAL, Humidity INTEGER, RainMM REAL);\nINSERT INTO Readings VALUES (1,'Field',9.5,82,4.2),(1,'Roof',10.3,79,4.0),(2,'Field',10.1,78,0.0),(2,'Roof',11.0,75,0.0),(3,'Field',8.7,85,6.5),(3,'Roof',9.4,83,6.1),(4,'Field',11.3,71,0.0),(4,'Roof',12.2,68,0.0),(5,'Field',12.0,69,0.0),(5,'Roof',13.1,66,0.0),(6,'Field',9.9,84,7.8),(6,'Roof',10.6,81,7.5);",
+      "code": "SELECT COUNT(*)\nFROM Readings\nWHERE RainMM > 0;"
+    },
+    {
+      "type": "sql",
+      "title": "4. Compare the two sites",
+      "p": [
+        "Run the query. Which site is warmer? Now find the total rainfall for each site, and the mean temperature for each day. Suggest one reason why the roof readings differ from the field."
+      ],
+      "schema": "CREATE TABLE Readings (Day INTEGER, Site TEXT, TempC REAL, Humidity INTEGER, RainMM REAL);\nINSERT INTO Readings VALUES (1,'Field',9.5,82,4.2),(1,'Roof',10.3,79,4.0),(2,'Field',10.1,78,0.0),(2,'Roof',11.0,75,0.0),(3,'Field',8.7,85,6.5),(3,'Roof',9.4,83,6.1),(4,'Field',11.3,71,0.0),(4,'Roof',12.2,68,0.0),(5,'Field',12.0,69,0.0),(5,'Roof',13.1,66,0.0),(6,'Field',9.9,84,7.8),(6,'Roof',10.6,81,7.5);",
+      "code": "SELECT Site, AVG(TempC)\nFROM Readings\nGROUP BY Site;"
+    },
+    {
+      "type": "embed",
+      "title": "5. SQL Blocks",
+      "url": "https://beanwise.coderra.je/SQL_Blocks/",
+      "instructions": [
+        "Build a `SELECT ... FROM ... WHERE` query from blocks, then type the same query above. Use this if you are unsure of the order of the clauses."
+      ]
+    }
+  ],
+  "check": [
+    {
+      "q": "Which function returns the mean of a field?",
+      "opts": [
+        "`AVG`",
+        "`SUM`",
+        "`COUNT`",
+        "`MEAN`"
+      ],
+      "a": 0,
+      "fb": "SQL calls the mean AVG, short for average."
+    },
+    {
+      "q": "`SELECT COUNT(*) FROM Readings WHERE Site = 'Roof';` returns:",
+      "opts": [
+        "All Roof records",
+        "The number of Roof records",
+        "The word Roof",
+        "The total of all fields"
+      ],
+      "a": 1,
+      "fb": "WHERE picks the Roof records, COUNT counts them."
+    },
+    {
+      "q": "In a query with `WHERE` and `AVG`, which happens first?",
+      "opts": [
+        "The mean is worked out",
+        "`WHERE` chooses the records",
+        "They happen together",
+        "It depends on the table"
+      ],
+      "a": 1,
+      "fb": "Records are filtered first, then summarised."
+    },
+    {
+      "q": "`SELECT Site, MAX(TempC) FROM Readings GROUP BY Site;` returns how many rows for two sites?",
+      "opts": [
+        "1",
+        "6",
+        "2",
+        "12"
+      ],
+      "a": 2,
+      "fb": "One row for each group."
+    },
+    {
+      "q": "A query for mean temperature returns 76. The most likely mistake is:",
+      "opts": [
+        "The table is empty",
+        "SQL cannot average",
+        "The semicolon is missing",
+        "The wrong field was averaged"
+      ],
+      "a": 3,
+      "fb": "76 looks like a humidity value. Estimate first, then check."
+    }
+  ],
+  "exam": [
+    {
+      "q": "A table `Readings` has the fields Day, Site, TempC, Humidity and RainMM. Write an SQL query to display the Day and TempC of all readings from the site 'Roof' where the temperature is above 12.",
+      "marks": 4,
+      "model": [
+        "`SELECT Day, TempC` (1) `FROM Readings` (1) `WHERE Site = 'Roof'` (1) `AND TempC > 12` (1)."
+      ],
+      "commentary": "This is J277 SQL from 2.2.3 and can be examined. Quotes round 'Roof' and none round 12. `SELECT *` loses the first mark because the question names the fields."
+    },
+    {
+      "q": "State what this query returns.\n\nSELECT Site FROM Readings WHERE RainMM = 0 AND Humidity < 70;",
+      "marks": 2,
+      "model": [
+        "The site (1) of every reading with no rain and a humidity below 70 (1)."
+      ],
+      "commentary": "This is J277 SQL and can be examined. Both conditions must be stated, joined by 'and'. Describing only one condition earns one mark."
+    },
+    {
+      "q": "Practice question, not in J277. Write an SQL query to display each site and the total rainfall recorded at that site.",
+      "marks": 3,
+      "model": [
+        "`SELECT Site, SUM(RainMM)` (1) `FROM Readings` (1) `GROUP BY Site` (1)."
+      ],
+      "commentary": "One mark per clause, in the same style as J277 SQL questions. The usual slip is leaving out `GROUP BY`, which gives one total for the whole table."
+    }
+  ],
+  "home": "Write five questions in plain English that the `Readings` table could answer. For each one, write the SQL query. At least two must use a summary function and one must use `GROUP BY`.",
+  "teacher": {
+    "timing": "60 min: hook 3 · explain 12 · try 30 · check 5 · exam 7 · homework 3",
+    "misconceptions": [
+      "`AVG` and the other functions are part of J277. They are not; make the boundary clear.",
+      "`WHERE` filters after the summary is worked out.",
+      "Selecting a field that is neither grouped nor summarised.",
+      "A query that runs must be correct."
+    ],
+    "say": [
+      "'Filter, then group, then summarise.'",
+      "'Guess the answer before you press run.'"
+    ],
+    "skip": "Try 5 is support only. The in-page runner needs cdn.jsdelivr.net; if the school blocks it, do Try 1 to 4 on paper against the printed table.",
+    "differentiation": [
+      "Support: give each query in Try 3 with the function name blanked out.",
+      "Stretch: `SELECT Day, MAX(TempC) - MIN(TempC) FROM Readings GROUP BY Day` to find the gap between the two sites each day, then add `ORDER BY`."
+    ]
+  }
+}

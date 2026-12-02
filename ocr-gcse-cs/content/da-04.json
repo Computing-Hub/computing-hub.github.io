@@ -1,0 +1,294 @@
+{
+  "id": "da-04",
+  "title": "Charts, patterns and conclusions you can trust",
+  "spec": "Beyond J277",
+  "duration": 60,
+  "specPoints": [
+    "**Not examined in J277.** Builds on 2.2.1 iteration and 2.2.3 string manipulation, and the ethical issues in 1.6.1.",
+    "Prepares for the **data analysis** content proposed for GCSE computing from 2029. That content is a draft and may change."
+  ],
+  "learn": [
+    "Draw a simple bar chart of a list using a loop",
+    "Choose a suitable chart for a given question",
+    "Explain how the scale of a chart can mislead",
+    "Describe a pattern in data, and explain why a pattern does not prove a cause",
+    "Explain how a **biased sample** leads to unfair conclusions, including in systems that learn from data"
+  ],
+  "hook": "Two posters show the same exam results. On one, this year's bar is three times taller than last year's. On the other, the bars look almost the same. Neither poster lies about the numbers. One of them starts its scale at 60 and the other starts at 0. Which one would the school put on its website?",
+  "video": {
+    "title": "Same data, two stories",
+    "brief": "4 minutes. Start with twelve daily rainfall values becoming a bar chart, one bar at a time. Show temperature as a line to make the point that a line suits change over time. Then redraw the temperature chart with the scale starting at 8 so small changes look dramatic. Show humidity next to rainfall and note that wet days are more humid, then ask whether humidity causes rain. Finish with a survey that only asked one class, and a voice system trained mostly on one accent."
+  },
+  "explain": [
+    {
+      "h": "Why draw a chart?",
+      "p": [
+        "A summary gives one number. A **chart** shows every value at once, so you can see patterns and odd values. A value far from the rest is called an **outlier**. The 999 reading would stand out at once on a chart."
+      ]
+    },
+    {
+      "h": "A bar chart from a loop",
+      "p": [
+        "Multiplying a string repeats it. One `#` for each millimetre of rain gives a bar."
+      ],
+      "code": "rain = [4.2, 0.0, 6.5, 0.0]\nday = 1\nfor r in rain:\n    print(day, \"#\" * round(r), r)\n    day = day + 1\n\n1 #### 4.2\n2  0.0\n3 ###### 6.5\n4  0.0"
+    },
+    {
+      "h": "Choosing a chart",
+      "list": [
+        "**Bar chart**: compare separate things, such as rainfall on each day or votes for each option.",
+        "**Line chart**: show change over time, such as temperature through a month.",
+        "**Pie chart**: show parts of one whole, such as the share of wet and dry days.",
+        "**Scatter chart**: look for a link between two fields, such as humidity and rainfall."
+      ]
+    },
+    {
+      "h": "How a scale misleads",
+      "p": [
+        "If the scale does not start at 0, small differences look large. A chart of temperatures from 8.7 to 13.1 drawn from 8 makes the warmest day look many times hotter than the coldest. Always read the scale before the bars."
+      ]
+    },
+    {
+      "h": "A pattern is not a cause",
+      "p": [
+        "In this dataset, wet days are more humid than dry days. That is a **correlation**: two things change together. It does not prove that one causes the other. Something else may cause both, or it may be chance in a small sample.",
+        "A careful conclusion says what the data shows and how much data there is: 'In these 12 days, humidity was higher on wet days.'"
+      ]
+    },
+    {
+      "h": "Biased samples and systems that learn",
+      "p": [
+        "A **sample** is the part of the world you collected data from. If the sample leaves some groups out, it is **biased**, and so is any conclusion. Twelve days in March say nothing about August.",
+        "Many AI systems learn from data in the same way. A voice assistant trained mostly on one accent makes more mistakes with other accents. The code is not unfair on purpose. The data it learned from did not represent everyone. This links to the ethical issues in Unit 1.6."
+      ]
+    }
+  ],
+  "simple": [
+    {
+      "h": "Charts show patterns",
+      "p": [
+        "A chart shows all the values at once. You can see what is high, what is low and what looks odd."
+      ]
+    },
+    {
+      "h": "Making a bar with code",
+      "p": [
+        "`\"#\" * 4` gives `####`. Use a loop to print one bar for each value."
+      ]
+    },
+    {
+      "h": "Pick the right chart",
+      "list": [
+        "Bar chart: compare things.",
+        "Line chart: change over time.",
+        "Pie chart: parts of a whole.",
+        "Scatter chart: is there a link between two things?"
+      ]
+    },
+    {
+      "h": "Be careful",
+      "p": [
+        "Look at where the scale starts. If it does not start at 0, small changes look big.",
+        "Two things can go up together without one causing the other.",
+        "If your data leaves people out, your answer is unfair to them. AI systems that learn from data have the same problem."
+      ]
+    }
+  ],
+  "keyterms": [
+    {
+      "term": "Chart",
+      "def": "A picture of data that shows values so they can be compared."
+    },
+    {
+      "term": "Outlier",
+      "def": "A value that is far from the rest of the data."
+    },
+    {
+      "term": "Scale",
+      "def": "The numbers along the axis of a chart, including where it starts."
+    },
+    {
+      "term": "Correlation",
+      "def": "A pattern where two fields change together."
+    },
+    {
+      "term": "Sample",
+      "def": "The part of the real world that the data was collected from."
+    },
+    {
+      "term": "Bias",
+      "def": "A fault in data or a sample that makes results unfair or unrepresentative."
+    }
+  ],
+  "try": [
+    {
+      "type": "python",
+      "title": "1. Rainfall bar chart",
+      "p": [
+        "Run the code to chart the rainfall. Then make each `#` stand for half a millimetre so the bars are longer, and add a title line and a key above the chart."
+      ],
+      "files": {
+        "clean.csv": "date,temp_c,humidity,rain_mm\n2026-03-01,9.5,82,4.2\n2026-03-02,10.1,78,0.0\n2026-03-03,8.7,85,6.5\n2026-03-05,11.3,71,0.0\n2026-03-06,12.0,69,0.0\n2026-03-08,10.8,76,2.3\n2026-03-09,9.9,84,7.8\n2026-03-10,9.2,88,9.4\n2026-03-11,11.6,73,0.0\n2026-03-12,12.4,68,0.0\n2026-03-13,13.1,66,0.0\n2026-03-14,10.4,79,3.0\n"
+      },
+      "code": "with open(\"clean.csv\") as f:\n    f.readline()\n    for line in f:\n        fields = line.strip().split(\",\")\n        day = fields[0][8:]              # last two characters of the date\n        rain = float(fields[3])\n        print(day, \"#\" * round(rain), rain)"
+    },
+    {
+      "type": "python",
+      "title": "2. Same data, two stories",
+      "p": [
+        "This charts temperature with the scale starting at `start`. Run it with `start = 0`, then with `start = 8`. Describe how the chart changes. Which version would you use to claim that the weather changed a lot?"
+      ],
+      "files": {
+        "clean.csv": "date,temp_c,humidity,rain_mm\n2026-03-01,9.5,82,4.2\n2026-03-02,10.1,78,0.0\n2026-03-03,8.7,85,6.5\n2026-03-05,11.3,71,0.0\n2026-03-06,12.0,69,0.0\n2026-03-08,10.8,76,2.3\n2026-03-09,9.9,84,7.8\n2026-03-10,9.2,88,9.4\n2026-03-11,11.6,73,0.0\n2026-03-12,12.4,68,0.0\n2026-03-13,13.1,66,0.0\n2026-03-14,10.4,79,3.0\n"
+      },
+      "code": "start = 0\nwith open(\"clean.csv\") as f:\n    f.readline()\n    for line in f:\n        fields = line.strip().split(\",\")\n        temp = float(fields[1])\n        bar = \"#\" * round((temp - start) * 4)\n        print(fields[0][8:], bar, temp)"
+    },
+    {
+      "type": "task",
+      "title": "3. Which chart?",
+      "p": [
+        "Choose bar, line, pie or scatter for each question, and give a reason."
+      ],
+      "steps": [
+        "How did the temperature change through March?",
+        "Which of five lunch options is most popular?",
+        "What share of days were wet and what share were dry?",
+        "Do students who revise for longer score higher?",
+        "Which of the two weather stations recorded more rain?"
+      ]
+    },
+    {
+      "type": "python",
+      "title": "4. Is there a pattern?",
+      "p": [
+        "This works out the mean humidity on wet days. Add the same for dry days and compare. Write one careful sentence about what the data shows. Then write one reason why this does not prove that humidity causes rain."
+      ],
+      "files": {
+        "clean.csv": "date,temp_c,humidity,rain_mm\n2026-03-01,9.5,82,4.2\n2026-03-02,10.1,78,0.0\n2026-03-03,8.7,85,6.5\n2026-03-05,11.3,71,0.0\n2026-03-06,12.0,69,0.0\n2026-03-08,10.8,76,2.3\n2026-03-09,9.9,84,7.8\n2026-03-10,9.2,88,9.4\n2026-03-11,11.6,73,0.0\n2026-03-12,12.4,68,0.0\n2026-03-13,13.1,66,0.0\n2026-03-14,10.4,79,3.0\n"
+      },
+      "code": "wet_total = 0\nwet_count = 0\nwith open(\"clean.csv\") as f:\n    f.readline()\n    for line in f:\n        fields = line.strip().split(\",\")\n        humidity = int(fields[2])\n        rain = float(fields[3])\n        if rain > 0:\n            wet_total = wet_total + humidity\n            wet_count = wet_count + 1\nprint(\"Wet days:\", round(wet_total / wet_count, 1))"
+    },
+    {
+      "type": "task",
+      "title": "5. Who is missing from the data?",
+      "p": [
+        "For each case, say who or what is missing from the sample and how the conclusion could be unfair."
+      ],
+      "steps": [
+        "A survey about homework time is answered only by a top-set class.",
+        "A weather report for the whole year uses twelve days in March.",
+        "A system that recognises spoken commands is trained mostly on adult voices.",
+        "An app predicts bus delays using data collected only on weekdays."
+      ]
+    }
+  ],
+  "check": [
+    {
+      "q": "`\"#\" * 3` in Python gives:",
+      "opts": [
+        "`###`",
+        "`#3`",
+        "`3`",
+        "An error"
+      ],
+      "a": 0,
+      "fb": "Multiplying a string repeats it."
+    },
+    {
+      "q": "The best chart to show temperature changing through a month is a:",
+      "opts": [
+        "Pie chart",
+        "Line chart",
+        "Scatter chart",
+        "Table"
+      ],
+      "a": 1,
+      "fb": "Line charts show change over time."
+    },
+    {
+      "q": "A bar chart whose scale starts at 60 instead of 0 makes differences look:",
+      "opts": [
+        "Smaller",
+        "Larger",
+        "The same",
+        "Negative"
+      ],
+      "a": 1,
+      "fb": "Cutting off the bottom of the scale exaggerates the gaps."
+    },
+    {
+      "q": "Ice cream sales and sunburn both rise in summer. This shows:",
+      "opts": [
+        "Ice cream causes sunburn",
+        "Sunburn causes ice cream sales",
+        "A correlation, with sunshine likely behind both",
+        "Nothing at all"
+      ],
+      "a": 2,
+      "fb": "Two things can change together because a third thing affects both."
+    },
+    {
+      "q": "A face-unlock system is trained mostly on photos of adults. It is most likely to:",
+      "opts": [
+        "Work equally well for everyone",
+        "Make more mistakes with children",
+        "Stop working",
+        "Run faster"
+      ],
+      "a": 1,
+      "fb": "It learned little about the group missing from its data."
+    }
+  ],
+  "exam": [
+    {
+      "q": "An array `rain` holds the rainfall for 7 days as whole numbers. Write an algorithm that outputs one line for each day, made of one `*` character for each millimetre of rain.",
+      "marks": 4,
+      "model": [
+        "Outer loop through the 7 elements (1).",
+        "Inner loop that repeats `rain[i]` times / string repeated `rain[i]` times (1).",
+        "Outputs or builds a `*` each time (1).",
+        "Starts a new line after each day (1)."
+      ],
+      "commentary": "This is J277 iteration and string handling from 2.2 and can be examined. A nested loop or string repetition are both acceptable. Printing all the stars on one line loses the last mark."
+    },
+    {
+      "q": "A company uses software to choose which job applicants to interview. The software learned from the company's past decisions. Discuss the ethical issues of using this software.",
+      "marks": 6,
+      "model": [
+        "Past decisions may have favoured some groups (1) so the software repeats that unfairness (1).",
+        "Applicants may not know how the decision was made (1) and cannot easily challenge it (1).",
+        "It can treat every applicant by the same rules and save time (1) but someone must still be responsible for the outcome (1).",
+        "The data about applicants is personal and must be stored and used lawfully (1)."
+      ],
+      "commentary": "This fits J277 1.6.1 ethical issues and can be examined. Marks come from a point with its consequence, for more than one group of people. A list of unrelated worries stays in the lower half of the marks."
+    },
+    {
+      "q": "Practice question, not in J277. A student measures 12 days of weather and concludes: 'High humidity causes rain.' Explain two reasons why this conclusion is not justified.",
+      "marks": 4,
+      "model": [
+        "The data shows the two happen together / a correlation (1) which does not show that one causes the other (1).",
+        "The sample is small / only 12 days in one month (1) so the pattern may be chance or may not hold at other times (1)."
+      ],
+      "commentary": "Two reasons, each with its explanation. 'It might be wrong' is not a reason. Reward any answer that separates what the data shows from what is claimed."
+    }
+  ],
+  "home": "Find a chart in the news or in an advert. Write down where its scale starts, what it claims, and whether the chart supports the claim. Say what data you would want to see before you believed it.",
+  "teacher": {
+    "timing": "60 min: hook 5 · explain 13 · try 27 · check 5 · exam 7 · homework 3",
+    "misconceptions": [
+      "A chart is neutral because it is made from numbers.",
+      "A pattern in the data proves a cause.",
+      "More data always removes bias. A large sample can still leave groups out.",
+      "Software that learns from data cannot be unfair because it has no opinions."
+    ],
+    "say": [
+      "'Read the scale before you read the bars.'",
+      "'Say what the data shows, then say how much data there is.'"
+    ],
+    "skip": "Try 1 can be skipped if time is short; Try 2 covers the same code. Try 5 works well as a class discussion. The data is a small sample written for teaching. If you have readings from your own sensors, paste them into the file box in the same column order and the lesson works unchanged.",
+    "differentiation": [
+      "Support: in Try 4, give the dry-day block with the condition blanked out.",
+      "Stretch: print a two-column chart with humidity bars beside rainfall bars for each day, then write a paragraph that draws a careful conclusion."
+    ]
+  }
+}

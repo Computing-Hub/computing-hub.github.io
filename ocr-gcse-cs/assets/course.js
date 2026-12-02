@@ -273,7 +273,7 @@
     course.units.forEach(function (u) {
       var d = el('details', 'unit');
       if (ready.some(function (id) { return id.indexOf(u.id + '-') === 0; })) d.open = true;
-      var p = u.paper === 1 ? 'Paper 1' : u.paper === 2 ? 'Paper 2' : 'Both';
+      var p = u.label || (u.paper === 1 ? 'Paper 1' : u.paper === 2 ? 'Paper 2' : 'Both');
       var readyCount = u.lessons.filter(function (l) { return ready.indexOf(l.id) >= 0; }).length;
       d.innerHTML = '<summary><span class="paper p' + u.paper + '">' + p + '</span><span><b>' + esc(u.id.replace('-', '.')) + ' ' + esc(u.title) + '</b></span>' +
         '<span class="count">' + u.lessons.length + ' lessons · ' + readyCount + ' ready</span></summary>';

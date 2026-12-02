@@ -92,7 +92,11 @@
     "pp-07",
     "pp-08",
     "pp-09",
-    "pp-10"
+    "pp-10",
+    "da-01",
+    "da-02",
+    "da-03",
+    "da-04"
   ],
   "units": [
     {
@@ -530,6 +534,34 @@
           "id": "2-5-03",
           "title": "IDE features",
           "spec": "2.5.2"
+        }
+      ]
+    },
+    {
+      "id": "da",
+      "paper": 0,
+      "label": "Beyond J277",
+      "title": "Data analysis",
+      "lessons": [
+        {
+          "id": "da-01",
+          "title": "Good data, bad data: checking and cleaning a dataset",
+          "spec": "Beyond J277"
+        },
+        {
+          "id": "da-02",
+          "title": "Summarising data: count, total, mean, minimum and maximum",
+          "spec": "Beyond J277"
+        },
+        {
+          "id": "da-03",
+          "title": "Asking questions of data with SQL: COUNT, AVG and GROUP BY",
+          "spec": "Beyond J277"
+        },
+        {
+          "id": "da-04",
+          "title": "Charts, patterns and conclusions you can trust",
+          "spec": "Beyond J277"
         }
       ]
     },

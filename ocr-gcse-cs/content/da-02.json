@@ -1,0 +1,287 @@
+{
+  "id": "da-02",
+  "title": "Summarising data: count, total, mean, minimum and maximum",
+  "spec": "Beyond J277",
+  "duration": 60,
+  "specPoints": [
+    "**Not examined in J277.** Builds on 2.2.3 arrays and subprograms, and 2.1.2 trace tables.",
+    "Prepares for the **data analysis** content proposed for GCSE computing from 2029. That content is a draft and may change."
+  ],
+  "learn": [
+    "Load one field of a dataset into a list",
+    "Write loops that find the **count**, **total** and **mean** of a list",
+    "Write a loop that finds the **minimum** and **maximum**, and work out the **range**",
+    "Count the records that meet a condition and give it as a percentage",
+    "Choose the summary that answers a given question"
+  ],
+  "hook": "Twelve days of weather is easy to read. A year is 365 rows. A weather service collects millions. Nobody reads a million rows. They ask for one number that sums them up. Today you write the code that produces those numbers.",
+  "video": {
+    "title": "Five numbers that sum up a list",
+    "brief": "4 minutes. Show a list of 12 temperatures as a row of boxes. A pointer walks along the list while a running total and a counter update underneath, then the mean appears as total divided by count. Run the pointer again with 'lowest so far' and 'highest so far' boxes that change only when beaten. Finish with a rainfall list and a counter that goes up only on wet days, turned into a percentage."
+  },
+  "explain": [
+    {
+      "h": "From a file to a list",
+      "p": [
+        "To summarise a field, put its values into a **list** first. This uses the clean file from last lesson."
+      ],
+      "code": "temps = []\nwith open(\"clean.csv\") as f:\n    f.readline()                      # skip the header\n    for line in f:\n        fields = line.strip().split(\",\")\n        temps.append(float(fields[1]))"
+    },
+    {
+      "h": "Count, total and mean",
+      "p": [
+        "The **mean** is the total divided by the count. Both come from one loop. This is the running-total pattern from the arrays lesson."
+      ],
+      "code": "total = 0\ncount = 0\nfor t in temps:\n    total = total + t\n    count = count + 1\nmean = total / count\nprint(round(mean, 2))",
+      "after": [
+        "Python has `sum()` and `len()` built in. Write the loop yourself first. In an exam you are expected to show the algorithm."
+      ]
+    },
+    {
+      "h": "Minimum, maximum and range",
+      "p": [
+        "Start by assuming the first value is the lowest. Then look at every value. If one is lower, remember it instead. The maximum works the same way. The **range** is the maximum minus the minimum, and shows how spread out the data is."
+      ],
+      "code": "lowest = temps[0]\nhighest = temps[0]\nfor t in temps:\n    if t < lowest:\n        lowest = t\n    if t > highest:\n        highest = t\nprint(lowest, highest, highest - lowest)",
+      "after": [
+        "Do not start `lowest` at 0. If every temperature is above zero, the answer stays 0 and is wrong."
+      ]
+    },
+    {
+      "h": "Counting with a condition",
+      "p": [
+        "Many questions are 'how many?' or 'what percentage?'. Add 1 to a counter only when the condition is true."
+      ],
+      "code": "wet = 0\nfor r in rain:\n    if r > 0:\n        wet = wet + 1\npercent = wet / len(rain) * 100"
+    },
+    {
+      "h": "Which summary answers the question?",
+      "list": [
+        "'What was a typical day like?' Use the **mean**.",
+        "'How cold did it get?' Use the **minimum**.",
+        "'How much did it vary?' Use the **range**.",
+        "'How often did it rain?' Use a **count** or a percentage.",
+        "'How much rain fell altogether?' Use the **total**."
+      ],
+      "after": [
+        "A mean hides detail. Two weeks with the same mean can feel very different if one has a much bigger range."
+      ]
+    }
+  ],
+  "simple": [
+    {
+      "h": "Put the values in a list",
+      "p": [
+        "Read the file one line at a time. Take the field you want. Turn it into a number. Add it to a list."
+      ]
+    },
+    {
+      "h": "Mean",
+      "p": [
+        "Add up all the values. That is the total. Count how many there are. Divide the total by the count. That is the mean."
+      ]
+    },
+    {
+      "h": "Lowest and highest",
+      "p": [
+        "Start with the first value. Look at each value in turn. If it is lower than your lowest, keep it. If it is higher than your highest, keep it.",
+        "The range is the highest take away the lowest."
+      ]
+    },
+    {
+      "h": "Counting",
+      "p": [
+        "To count wet days, start a counter at 0. Add 1 each time the rain is more than 0."
+      ]
+    }
+  ],
+  "keyterms": [
+    {
+      "term": "Summary statistic",
+      "def": "One number that describes a whole set of values."
+    },
+    {
+      "term": "Count",
+      "def": "How many values there are."
+    },
+    {
+      "term": "Total",
+      "def": "All the values added together."
+    },
+    {
+      "term": "Mean",
+      "def": "The total divided by the count."
+    },
+    {
+      "term": "Minimum and maximum",
+      "def": "The lowest and highest values."
+    },
+    {
+      "term": "Range",
+      "def": "The maximum minus the minimum; a measure of spread."
+    }
+  ],
+  "try": [
+    {
+      "type": "python",
+      "title": "1. Mean temperature",
+      "p": [
+        "Run the code to load the temperatures. Then add a loop that works out the total and the count, and print the mean to 2 decimal places. Expect 10.75."
+      ],
+      "files": {
+        "clean.csv": "date,temp_c,humidity,rain_mm\n2026-03-01,9.5,82,4.2\n2026-03-02,10.1,78,0.0\n2026-03-03,8.7,85,6.5\n2026-03-05,11.3,71,0.0\n2026-03-06,12.0,69,0.0\n2026-03-08,10.8,76,2.3\n2026-03-09,9.9,84,7.8\n2026-03-10,9.2,88,9.4\n2026-03-11,11.6,73,0.0\n2026-03-12,12.4,68,0.0\n2026-03-13,13.1,66,0.0\n2026-03-14,10.4,79,3.0\n"
+      },
+      "code": "temps = []\nwith open(\"clean.csv\") as f:\n    f.readline()\n    for line in f:\n        fields = line.strip().split(\",\")\n        temps.append(float(fields[1]))\nprint(temps)\n\n# your loop here"
+    },
+    {
+      "type": "python",
+      "title": "2. Coldest, warmest and range",
+      "p": [
+        "Complete the loop so it also finds the highest temperature. Print the lowest, the highest and the range. Then change the first line of the loop section to `lowest = 0` and explain what goes wrong."
+      ],
+      "files": {
+        "clean.csv": "date,temp_c,humidity,rain_mm\n2026-03-01,9.5,82,4.2\n2026-03-02,10.1,78,0.0\n2026-03-03,8.7,85,6.5\n2026-03-05,11.3,71,0.0\n2026-03-06,12.0,69,0.0\n2026-03-08,10.8,76,2.3\n2026-03-09,9.9,84,7.8\n2026-03-10,9.2,88,9.4\n2026-03-11,11.6,73,0.0\n2026-03-12,12.4,68,0.0\n2026-03-13,13.1,66,0.0\n2026-03-14,10.4,79,3.0\n"
+      },
+      "code": "temps = []\nwith open(\"clean.csv\") as f:\n    f.readline()\n    for line in f:\n        temps.append(float(line.strip().split(\",\")[1]))\n\nlowest = temps[0]\nfor t in temps:\n    if t < lowest:\n        lowest = t\nprint(\"Lowest:\", lowest)"
+    },
+    {
+      "type": "python",
+      "title": "3. How often did it rain?",
+      "p": [
+        "Write a function `count_wet(rain)` that returns the number of days with more than 0 mm of rain. Use it to print the number of wet days and the percentage of days that were wet. Then print the total rainfall."
+      ],
+      "files": {
+        "clean.csv": "date,temp_c,humidity,rain_mm\n2026-03-01,9.5,82,4.2\n2026-03-02,10.1,78,0.0\n2026-03-03,8.7,85,6.5\n2026-03-05,11.3,71,0.0\n2026-03-06,12.0,69,0.0\n2026-03-08,10.8,76,2.3\n2026-03-09,9.9,84,7.8\n2026-03-10,9.2,88,9.4\n2026-03-11,11.6,73,0.0\n2026-03-12,12.4,68,0.0\n2026-03-13,13.1,66,0.0\n2026-03-14,10.4,79,3.0\n"
+      },
+      "code": "rain = []\nwith open(\"clean.csv\") as f:\n    f.readline()\n    for line in f:\n        rain.append(float(line.strip().split(\",\")[3]))\n\ndef count_wet(rain):\n    wet = 0\n    # your loop here\n    return wet\n\nprint(count_wet(rain))"
+    },
+    {
+      "type": "python",
+      "title": "4. What the bad data did",
+      "p": [
+        "This runs the same mean on the original file, skipping only the missing value. Run it. Compare the answer with 10.75 and explain the difference in one sentence."
+      ],
+      "files": {
+        "weather.csv": "date,temp_c,humidity,rain_mm\n2026-03-01,9.5,82,4.2\n2026-03-02,10.1,78,0.0\n2026-03-03,8.7,85,6.5\n2026-03-04,,80,1.1\n2026-03-05,11.3,71,0.0\n2026-03-06,12.0,69,0.0\n2026-03-07,999,70,0.0\n2026-03-08,10.8,76,2.3\n2026-03-08,10.8,76,2.3\n2026-03-09,9.9,84,7.8\n2026-03-10,9.2,88,9.4\n2026-03-11,11.6,73,0.0\n2026-03-12,12.4,68,0.0\n2026-03-13,13.1,66,0.0\n2026-03-14,10.4,79,3.0\n"
+      },
+      "code": "total = 0\ncount = 0\nwith open(\"weather.csv\") as f:\n    f.readline()\n    for line in f:\n        temp = line.strip().split(\",\")[1]\n        if temp != \"\":\n            total = total + float(temp)\n            count = count + 1\nprint(round(total / count, 2))"
+    },
+    {
+      "type": "task",
+      "title": "5. By hand, with a trace table",
+      "p": [
+        "Trace the minimum and maximum loop for the list below. Record `t`, `lowest` and `highest` after each pass. Then give the range."
+      ],
+      "code": "temps = [11, 9, 14, 9, 12]\n\nt     lowest     highest"
+    }
+  ],
+  "check": [
+    {
+      "q": "The mean of 4, 6 and 11 is:",
+      "opts": [
+        "6",
+        "7",
+        "11",
+        "21"
+      ],
+      "a": 1,
+      "fb": "Total 21, count 3, so 21 / 3 = 7."
+    },
+    {
+      "q": "Which summary shows how spread out the data is?",
+      "opts": [
+        "Mean",
+        "Count",
+        "Range",
+        "Total"
+      ],
+      "a": 2,
+      "fb": "Range is maximum minus minimum."
+    },
+    {
+      "q": "Why start with `lowest = temps[0]` and not `lowest = 0`?",
+      "opts": [
+        "It is shorter",
+        "0 may be lower than every value in the list",
+        "Lists start at 1",
+        "0 is not a number"
+      ],
+      "a": 1,
+      "fb": "If all values are above 0, the loop never replaces it."
+    },
+    {
+      "q": "8 of 20 days were wet. The percentage of wet days is:",
+      "opts": [
+        "8%",
+        "20%",
+        "40%",
+        "60%"
+      ],
+      "a": 2,
+      "fb": "8 / 20 * 100 = 40."
+    },
+    {
+      "q": "'How much rain fell in March altogether?' is answered by the:",
+      "opts": [
+        "Mean",
+        "Total",
+        "Minimum",
+        "Range"
+      ],
+      "a": 1,
+      "fb": "Altogether means add them up."
+    }
+  ],
+  "exam": [
+    {
+      "q": "An array `scores` holds 30 test scores. Write an algorithm that outputs the mean score.",
+      "marks": 4,
+      "model": [
+        "Initialises a total to 0 (1).",
+        "Loops through all 30 elements (1).",
+        "Adds each element to the total (1).",
+        "Outputs the total divided by 30 after the loop (1)."
+      ],
+      "commentary": "This is J277 array work from 2.2.3 and can be examined. The marks most often lost are the missing initialisation and dividing inside the loop."
+    },
+    {
+      "q": "Complete the trace table for this algorithm when `nums = [5, 2, 8, 2]`.\n\nlow = nums[0]\nfor i = 1 to 3\n    if nums[i] < low then\n        low = nums[i]\n    endif\nnext i\nprint(low)",
+      "marks": 4,
+      "model": [
+        "low starts at 5 (1).",
+        "i = 1: low becomes 2 (1).",
+        "i = 2 and i = 3: low stays 2 (1).",
+        "Output 2 (1)."
+      ],
+      "commentary": "This is a J277 trace table from 2.1.2 and can be examined. Students change `low` at i = 3 because 2 'equals' it. The test is less than, not less than or equal to."
+    },
+    {
+      "q": "Practice question, not in J277. A sports club records how many members attend each day. State which summary statistic the manager should use to decide (a) how many staff are needed on the busiest day, and (b) whether attendance is steady or varies a lot. Justify each choice.",
+      "marks": 4,
+      "model": [
+        "(a) Maximum (1) because staffing must cover the highest attendance (1).",
+        "(b) Range (1) because it shows the gap between the quietest and busiest day (1)."
+      ],
+      "commentary": "One mark for the statistic and one for a reason tied to the scenario. 'Mean' for (a) earns nothing: an average day is not the busiest day."
+    }
+  ],
+  "home": "Use your own small dataset from last lesson. By hand, work out the count, total, mean, minimum, maximum and range of one numeric field. Write one sentence saying what each number tells you.",
+  "teacher": {
+    "timing": "60 min: hook 4 · explain 12 · try 30 · check 5 · exam 6 · homework 3",
+    "misconceptions": [
+      "Starting the minimum at 0 or the maximum at a large made-up number.",
+      "Dividing by the count inside the loop.",
+      "Thinking the mean is always a value that appears in the data.",
+      "Using the mean when the question asks about extremes or spread."
+    ],
+    "say": [
+      "'Start with the first value, then try to beat it.'",
+      "'Which number answers the question? Choose before you code.'"
+    ],
+    "skip": "Try 5 can be set as homework. Allow `sum()`, `len()`, `min()` and `max()` only after students have written the loops. The data is a small sample written for teaching. If you have readings from your own sensors, paste them into the file box in the same column order and the lesson works unchanged.",
+    "differentiation": [
+      "Support: give the total and count loop for Try 1 with the two update lines blanked out.",
+      "Stretch: find the median by sorting the list with a bubble sort from Unit 2.1 and taking the middle value or the mean of the two middle values."
+    ]
+  }
+}
